@@ -36,19 +36,84 @@ CampusBite provides a fast, mobile-friendly web system where students can:
 
 ---
 
-## 🗂️ Planned Database Architecture
+## 💻 Local Setup Instructions
 
-1. **`categories`** – Food categories (Silog Meals, Value Meals, Merienda, Beverages).
-2. **`menu_items`** – Catalog items with prices, descriptions, availability, and stall details (belongs to category).
-3. **`orders`** – Pre-order records with student details, pickup time, total amount, status, and unique reference number.
-4. **`order_items`** – Line items inside each order with quantity and subtotal (linked to orders and menu items).
-5. **`contact_messages`** – Inquiries and feedback from students and staff.
+Follow these steps to set up the project on your local development machine:
+
+### 1. Prerequisites
+- **PHP** >= 8.2 with PDO, OpenSSL, Mbstring, and MySQL extensions enabled.
+- **Composer** (PHP Package Manager)
+- **MySQL / MariaDB** (via XAMPP or Laragon)
+- **Git**
+
+### 2. Clone the Repository
+```bash
+git clone https://github.com/josh-354/itelec1-CampusBite.git
+cd itelec1-CampusBite
+```
+
+### 3. Install Dependencies
+```bash
+composer install
+```
+
+### 4. Environment Configuration
+Copy `.env.example` to `.env` (never commit your local `.env` file):
+```bash
+copy .env.example .env
+```
+Generate an application key:
+```bash
+php artisan key:generate
+```
+
+Ensure your database settings in `.env` match your MySQL setup:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=campusbite_db
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### 5. Create Database, Run Migrations and Seeders
+Start MySQL in your XAMPP Control Panel, then create the database and seed initial catalog records:
+```bash
+# In MySQL console / phpMyAdmin: CREATE DATABASE campusbite_db;
+php artisan migrate:fresh --seed
+```
+
+### 6. Run the Application
+```bash
+php artisan serve
+```
+Open [http://localhost:8000](http://localhost:8000) in your web browser.
+
+---
+
+## 🗂️ Database Architecture & Eloquent Relationships
+
+The database features 5 core application tables with one-to-many relationships:
+
+1. **`categories`**
+   - Has many `MenuItem` records (`$this->hasMany(MenuItem::class)`).
+2. **`menu_items`**
+   - Belongs to `Category` (`$this->belongsTo(Category::class)`).
+   - Has many `OrderItem` records (`$this->hasMany(OrderItem::class)`).
+3. **`orders`**
+   - Has many `OrderItem` records (`$this->hasMany(OrderItem::class)`).
+4. **`order_items`**
+   - Belongs to `Order` (`$this->belongsTo(Order::class)`).
+   - Belongs to `MenuItem` (`$this->belongsTo(MenuItem::class)`).
+5. **`contact_messages`**
+   - Stores user inquiries and feedback.
 
 ---
 
 ## 🚀 Milestone Feature Mapping (R1 - R7)
 
-- **R1 (Laravel & MySQL Setup):** Connected via `.env`, migrations with 1-to-many relationships, seeder with 10+ canteen items.
+- **R1 (Laravel & MySQL Setup):** Connected via `.env`, migrations with 1-to-many relationships, seeder with 13 authentic canteen items.
 - **R2 (Blade Layout & Components):** Unified Blade layout with responsive header, navbar, and footer partials.
 - **R3 (Public Pages):** Home, About, Catalog (Menu with search & filter), and Contact Us (validated form saved to DB).
 - **R4 (Orders & DB Transaction):** Pre-order form processed inside `DB::transaction()` updating `orders` and `order_items` tables with reference code tracking.
@@ -61,4 +126,5 @@ CampusBite provides a fast, mobile-friendly web system where students can:
 ## 🏷️ Repository & Milestones
 
 - **Repository:** [https://github.com/josh-354/itelec1-CampusBite](https://github.com/josh-354/itelec1-CampusBite)
-- **Milestone 1 Tag:** `m1`
+- **Milestone 1 Tag:** [`m1`](https://github.com/josh-354/itelec1-CampusBite/tree/m1)
+- **Milestone 2 Tag:** [`m2`](https://github.com/josh-354/itelec1-CampusBite/tree/m2)
