@@ -26,7 +26,23 @@
                    class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors {{ request()->routeIs('catalog') ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:text-blue-700 hover:bg-slate-50' }}">
                     Menu Catalog
                 </a>
-                <a href="{{ route('about') }}" 
+                <a href="{{ route('orders.create') }}" 
+                   class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors {{ request()->routeIs('orders.create') ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:text-blue-700 hover:bg-slate-50' }}">
+                    Pre-order Food
+                </a>
+                <a href="{{ route('orders.track') }}" 
+                   class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors {{ request()->routeIs('orders.track') ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:text-blue-700 hover:bg-slate-50' }}">
+                    Track Order
+                </a>
+                <a href="{{ route('orders.create') }}" 
+           class="block px-3 py-2 rounded-md text-base font-medium {{ request()->routeIs('orders.create') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">
+            Pre-order Food
+        </a>
+        <a href="{{ route('orders.track') }}" 
+           class="block px-3 py-2 rounded-md text-base font-medium {{ request()->routeIs('orders.track') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">
+            Track Order
+        </a>
+        <a href="{{ route('about') }}" 
                    class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors {{ request()->routeIs('about') ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:text-blue-700 hover:bg-slate-50' }}">
                     About Us
                 </a>
@@ -71,6 +87,14 @@
         <a href="{{ route('catalog') }}" 
            class="block px-3 py-2 rounded-md text-base font-medium {{ request()->routeIs('catalog') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">
             Menu Catalog
+        </a>
+        <a href="{{ route('orders.create') }}" 
+           class="block px-3 py-2 rounded-md text-base font-medium {{ request()->routeIs('orders.create') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">
+            Pre-order Food
+        </a>
+        <a href="{{ route('orders.track') }}" 
+           class="block px-3 py-2 rounded-md text-base font-medium {{ request()->routeIs('orders.track') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">
+            Track Order
         </a>
         <a href="{{ route('about') }}" 
            class="block px-3 py-2 rounded-md text-base font-medium {{ request()->routeIs('about') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">
