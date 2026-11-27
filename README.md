@@ -13,9 +13,10 @@
 
 | Member Name | Assigned Role | Responsibilities |
 | :--- | :--- | :--- |
-| **Brylle Joshua** | **Project Lead & Integrator** *(also QA & Documentation)* | Creates and manages the GitHub repository, merges work, tags milestone releases (`m1`–`final`), maintains project schedule & README, oversees testing, test cases, and documentation. |
-| **Shawn Ryan Nacario** | **Database & Backend Developer** | Handles database schema migrations, Eloquent models & relationships, seeders, transactional logic (`DB::transaction`), controllers, and the JSON catalog web service. |
-| **Group Member 3** | **Frontend & Blade Developer** | Builds master Blade layout and reusable components (header, navbar, footer), responsive UI (mobile/desktop), public pages, and management dashboard forms. |
+| **Shawn Ryan Nacario** | **Project Lead & Integrator** | Creates and manages the GitHub repository, merges work, tags milestone releases (`m1`–`final`), maintains project schedule & README, and coordinates overall integration. |
+| **James Mitchel Ventic** | **Database & Backend Developer** | Handles database schema migrations, Eloquent models & relationships, seeders, transactional logic (`DB::transaction`), backend controllers, and the JSON catalog web service. |
+| **Jurenjz Gonzaga** | **Frontend & Blade Developer** | Builds master Blade layout and reusable components (header, navbar, footer), mobile responsiveness, public pages, and management dashboard forms. |
+| **Mier Tano** | **QA & Documentation** | Prepares test cases, labeled screenshots, bug tracking, user guide, and the "Changes after feedback" section for milestone submissions. |
 
 ---
 
