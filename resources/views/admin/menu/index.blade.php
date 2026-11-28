@@ -51,8 +51,8 @@
 
                         <!-- Delete with confirmation (form, not link) -->
                         <form action="{{ route('admin.menu.destroy', $item->id) }}" method="POST"
-                              x-data
-                              @submit.prevent="if(confirm('Delete \"{{ addslashes($item->name) }}\"? This cannot be undone.')) $el.submit()">
+                              onsubmit="return confirm('Are you sure you want to delete this menu item? This cannot be undone.');"
+                              class="inline">
                             @csrf
                             @method('DELETE')
                             <button type="submit"

@@ -31,7 +31,18 @@ class OrderController extends Controller
      */
     public function store(Request $request)
     {
-        $validator = Validator::make($request->all(), [
+        // Filter out items where quantity is 0 or missing before validation
+        $allItems = $request->input('items', []);
+        $filteredItems = array_filter($allItems, function ($item) {
+            return isset($item['quantity']) && (int) $item['quantity'] > 0;
+        });
+        // Re-index to a simple sequential array for the validator
+        $filteredItems = array_values($filteredItems);
+
+        // Merge filtered items back into request data for validation
+        $data = array_merge($request->all(), ['items' => $filteredItems]);
+
+        $validator = Validator::make($data, [
             'customer_name' => 'required|string|min:2|max:100',
             'student_id' => 'required|string|min:4|max:50',
             'contact_number' => 'required|string|min:7|max:20',

@@ -13,7 +13,7 @@
     <!-- Sidebar -->
     <aside class="w-60 bg-slate-900 text-white flex-shrink-0 flex flex-col">
         <div class="px-6 py-5 border-b border-slate-700">
-            <span class="text-amber-400 font-extrabold text-lg tracking-tight">🍽 CampusBite</span>
+            <span class="text-amber-400 font-extrabold text-lg tracking-tight">CampusBite</span>
             <div class="text-slate-400 text-xs mt-0.5">Admin Panel</div>
         </div>
         <nav class="flex-1 px-4 py-6 space-y-1">
