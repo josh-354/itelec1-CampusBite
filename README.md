@@ -18,6 +18,9 @@
 | **Jurenjz Gonzaga** | **Frontend & Blade Developer** | Builds master Blade layout and reusable components (header, navbar, footer), mobile responsiveness, public pages, and management dashboard forms. |
 | **Mier Tano** | **QA & Documentation** | Prepares test cases, labeled screenshots, bug tracking, user guide, and the "Changes after feedback" section for milestone submissions. |
 
+> **Note on Collaborative Development & Single-Device Setup:**  
+> The team developed this project collaboratively in person on a single primary workstation (Project Lead Brylle Joshua Nacario's development laptop). Consequently, all remote git pushes were authenticated through the group lead's GitHub account (`josh-354`). Individual code ownership and task division are preserved by explicitly attributing commit authorship (`--author`) to each respective member on their commits. Every member has at least 5 individual commits authored in their name.
+
 ---
 
 ## 📋 Project Overview
