@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\Admin\MenuItemController;
+use App\Http\Controllers\Admin\AdminOrderController;
 
 /*
 |--------------------------------------------------------------------------
@@ -23,3 +25,28 @@ Route::get('/orders/new', [OrderController::class, 'create'])->name('orders.crea
 Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
 Route::get('/orders/track', [OrderController::class, 'track'])->name('orders.track');
 Route::get('/orders/{reference}', [OrderController::class, 'show'])->name('orders.show');
+
+/*
+|--------------------------------------------------------------------------
+| Admin Routes (Milestone 5)
+|--------------------------------------------------------------------------
+*/
+Route::prefix('admin')->name('admin.')->group(function () {
+
+    // Dashboard
+    Route::get('/', function () {
+        return view('admin.dashboard');
+    })->name('dashboard');
+
+    // Menu Catalog CRUD
+    Route::get('/menu',                [MenuItemController::class, 'index'])->name('menu.index');
+    Route::get('/menu/create',         [MenuItemController::class, 'create'])->name('menu.create');
+    Route::post('/menu',               [MenuItemController::class, 'store'])->name('menu.store');
+    Route::get('/menu/{menuItem}/edit',[MenuItemController::class, 'edit'])->name('menu.edit');
+    Route::put('/menu/{menuItem}',     [MenuItemController::class, 'update'])->name('menu.update');
+    Route::delete('/menu/{menuItem}',  [MenuItemController::class, 'destroy'])->name('menu.destroy');
+
+    // Order Status Management
+    Route::get('/orders',                          [AdminOrderController::class, 'index'])->name('orders.index');
+    Route::patch('/orders/{order}/status',         [AdminOrderController::class, 'updateStatus'])->name('orders.updateStatus');
+});
