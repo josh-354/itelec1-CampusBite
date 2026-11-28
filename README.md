@@ -41,7 +41,7 @@ CampusBite provides a fast, mobile-friendly web system where students can:
 Follow these steps to set up the project on your local development machine:
 
 ### 1. Prerequisites
-- **PHP** >= 8.2 with PDO, OpenSSL, Mbstring, and MySQL extensions enabled.
+- **PHP** >= 8.2 (Tested on PHP 8.5.12) with PDO, OpenSSL, Mbstring, and MySQL (`pdo_mysql`) extensions enabled.
 - **Composer** (PHP Package Manager)
 - **MySQL / MariaDB** (via XAMPP or Laragon)
 - **Git**
@@ -62,12 +62,12 @@ Copy `.env.example` to `.env` (never commit your local `.env` file):
 ```bash
 copy .env.example .env
 ```
-Generate an application key:
+Generate an application encryption key:
 ```bash
 php artisan key:generate
 ```
 
-Ensure your database settings in `.env` match your MySQL setup:
+Ensure your database credentials in `.env` match your local MySQL configuration:
 ```env
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
@@ -85,14 +85,42 @@ php artisan migrate:fresh --seed
 ```
 
 ### 6. Run the Application
+Start the development server using either command:
 ```bash
+# Recommended on Windows:
+php -S 127.0.0.1:8000 -t public
+
+# Or via Artisan:
 php artisan serve
 ```
-Open [http://localhost:8000](http://localhost:8000) in your web browser.
+Open **[http://localhost:8000](http://localhost:8000)** in your web browser.
 
 ---
 
-## 🗂️ Database Architecture & Eloquent Relationships
+## 🗂️ Application URL Routing
+
+### Public Routes
+- **Home:** `http://localhost:8000/` — Hero banner, featured canteen meals, category navigation cards.
+- **About:** `http://localhost:8000/about` — Stall history, UCLM location, canteen setup.
+- **Menu Catalog:** `http://localhost:8000/menu` — Live Eloquent search, category filter pills, pagination.
+- **Contact Us:** `http://localhost:8000/contact` — Validated feedback form with MySQL persistence.
+- **Pre-order Form:** `http://localhost:8000/orders/new` — Express pickup pre-ordering with atomic DB transaction.
+- **Order Tracking:** `http://localhost:8000/orders/track` — Order lookup by reference code (`CB-YYYYMMDD-XXXXX`).
+
+### Admin Management Routes (`/admin`)
+- **Admin Dashboard:** `http://localhost:8000/admin` — Total items, orders, pending counts, quick shortcuts.
+- **Catalog Management:** `http://localhost:8000/admin/menu` — Full CRUD: create, list, edit, and delete with JS confirm.
+- **Add Menu Item:** `http://localhost:8000/admin/menu/create` — Form with server-side validation.
+- **Edit Menu Item:** `http://localhost:8000/admin/menu/{id}/edit` — Pre-filled form with current data.
+- **Order Status Lifecycle:** `http://localhost:8000/admin/orders` — Orders management table with status dropdown and update action.
+
+### Web Service (RESTful API)
+- **Catalog API:** `GET http://localhost:8000/api/catalog` — Structured JSON endpoint returning categories, items, and metadata.
+- **Filtered API:** `GET http://localhost:8000/api/catalog?category=breakfast` — Category-specific JSON query.
+
+---
+
+## 🗄️ Database Architecture & Eloquent Relationships
 
 The database features 5 core application tables with one-to-many relationships:
 
@@ -113,7 +141,7 @@ The database features 5 core application tables with one-to-many relationships:
 
 ## 🚀 Milestone Feature Mapping (R1 - R7)
 
-- **R1 (Laravel & MySQL Setup):** Connected via `.env`, migrations with 1-to-many relationships, seeder with 13 authentic canteen items.
+- **R1 (Laravel & MySQL Setup):** Connected via `.env`, migrations with 1-to-many relationships, seeder with authentic canteen items.
 - **R2 (Blade Layout & Components):** Unified Blade layout with responsive header, navbar, and footer partials.
 - **R3 (Public Pages):** Home, About, Catalog (Menu with search & filter), and Contact Us (validated form saved to DB).
 - **R4 (Orders & DB Transaction):** Pre-order form processed inside `DB::transaction()` updating `orders` and `order_items` tables with reference code tracking.
@@ -123,8 +151,12 @@ The database features 5 core application tables with one-to-many relationships:
 
 ---
 
-## 🏷️ Repository & Milestones
+## 🏷️ Repository & Milestone Release Tags
 
 - **Repository:** [https://github.com/josh-354/itelec1-CampusBite](https://github.com/josh-354/itelec1-CampusBite)
-- **Milestone 1 Tag:** [`m1`](https://github.com/josh-354/itelec1-CampusBite/tree/m1)
-- **Milestone 2 Tag:** [`m2`](https://github.com/josh-354/itelec1-CampusBite/tree/m2)
+- **Milestone 1:** [`m1`](https://github.com/josh-354/itelec1-CampusBite/tree/m1) — Project Proposal and Group Setup
+- **Milestone 2:** [`m2`](https://github.com/josh-354/itelec1-CampusBite/tree/m2) — Database Design, Migrations, Models, and Seeders
+- **Milestone 3:** [`m3`](https://github.com/josh-354/itelec1-CampusBite/tree/m3) — Blade Layout, Responsive Public Pages, and Contact Form
+- **Milestone 4:** [`m4`](https://github.com/josh-354/itelec1-CampusBite/tree/m4) — Orders & Requests with Atomic Database Transaction
+- **Milestone 5:** [`m5`](https://github.com/josh-354/itelec1-CampusBite/tree/m5) — Admin Management CRUD, Order Status Lifecycle, and JSON API
+- **Milestone 6 (Final):** [`final`](https://github.com/josh-354/itelec1-CampusBite/tree/final) — Complete System, QA Verification, and Final Documentation
