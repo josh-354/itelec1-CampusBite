@@ -82,6 +82,40 @@
                 </div>
             </div>
 
+            <!-- Status Step Timeline -->
+            @php
+                $steps = [
+                    'pending' => 1,
+                    'preparing' => 2,
+                    'ready_for_pickup' => 3,
+                    'completed' => 4,
+                    'cancelled' => 0,
+                ];
+                $currentStep = $steps[$order->status] ?? 1;
+            @endphp
+            @if($order->status !== 'cancelled')
+                <div class="py-2">
+                    <div class="grid grid-cols-4 gap-2 text-center text-xs">
+                        <div class="flex flex-col items-center">
+                            <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold mb-1 {{ $currentStep >= 1 ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-500' }}">1</div>
+                            <span class="font-medium {{ $currentStep >= 1 ? 'text-blue-900 font-bold' : 'text-slate-400' }}">Placed</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold mb-1 {{ $currentStep >= 2 ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-500' }}">2</div>
+                            <span class="font-medium {{ $currentStep >= 2 ? 'text-blue-900 font-bold' : 'text-slate-400' }}">Preparing</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold mb-1 {{ $currentStep >= 3 ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500' }}">3</div>
+                            <span class="font-medium {{ $currentStep >= 3 ? 'text-emerald-900 font-bold' : 'text-slate-400' }}">Ready</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold mb-1 {{ $currentStep >= 4 ? 'bg-slate-700 text-white' : 'bg-slate-200 text-slate-500' }}">4</div>
+                            <span class="font-medium {{ $currentStep >= 4 ? 'text-slate-800 font-bold' : 'text-slate-400' }}">Completed</span>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
             <!-- Items -->
             <div>
                 <h3 class="text-sm font-bold text-slate-900 mb-3">Pre-ordered Food Items:</h3>
