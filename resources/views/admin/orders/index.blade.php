@@ -20,6 +20,30 @@ $statusLabels = [
 ];
 @endphp
 
+<!-- Orders Summary Cards -->
+<div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
+    <div class="p-3 bg-white rounded-xl border border-slate-200 shadow-sm text-center">
+        <span class="text-xs text-slate-500 font-medium">All Orders</span>
+        <div class="text-xl font-bold text-slate-800">{{ $orders->count() }}</div>
+    </div>
+    <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 shadow-sm text-center">
+        <span class="text-xs text-amber-700 font-medium">Pending</span>
+        <div class="text-xl font-bold text-amber-800">{{ $orders->where('status', 'pending')->count() }}</div>
+    </div>
+    <div class="p-3 bg-blue-50 rounded-xl border border-blue-200 shadow-sm text-center">
+        <span class="text-xs text-blue-700 font-medium">Preparing</span>
+        <div class="text-xl font-bold text-blue-800">{{ $orders->where('status', 'preparing')->count() }}</div>
+    </div>
+    <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 shadow-sm text-center">
+        <span class="text-xs text-emerald-700 font-medium">Ready</span>
+        <div class="text-xl font-bold text-emerald-800">{{ $orders->where('status', 'ready_for_pickup')->count() }}</div>
+    </div>
+    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 shadow-sm text-center">
+        <span class="text-xs text-slate-600 font-medium">Completed</span>
+        <div class="text-xl font-bold text-slate-700">{{ $orders->where('status', 'completed')->count() }}</div>
+    </div>
+</div>
+
 <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
     <table class="w-full text-sm">
         <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-semibold">
