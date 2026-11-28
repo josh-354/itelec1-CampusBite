@@ -41,4 +41,27 @@ class MenuItem extends Model
     {
         return $this->hasMany(OrderItem::class);
     }
+
+    /**
+     * Scope a query to only include available menu items.
+     */
+    public function scopeAvailable($query)
+    {
+        return $query->where('is_available', true);
+    }
+
+    /**
+     * Scope a query to search by name or description.
+     */
+    public function scopeSearch($query, ?string $term)
+    {
+        if (empty($term)) {
+            return $query;
+        }
+
+        return $query->where(function ($q) use ($term) {
+            $q->where('name', 'like', "%{$term}%")
+              ->orWhere('description', 'like', "%{$term}%");
+        });
+    }
 }
